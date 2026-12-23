@@ -8,6 +8,10 @@ public class Ramms : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// Compile each file on its own: RammsCore and ChaosVehicles both declare an FWheelState, so the LUCI link
+		// component and the vehicle code cannot share a unity file.
+		bUseUnity = false;
+
 		PublicDependencyModuleNames.AddRange(new string[] {
 			"Core",
 			"CoreUObject",
