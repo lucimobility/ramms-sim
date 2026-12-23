@@ -29,7 +29,9 @@ public class Ramms : ModuleRules
 			"Ramms/Variant_TimeTrial/UI"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] { });
+		// LUCI link (Luci/RammsLuciLinkComponent): sonars + drive controller from RammsCore,
+		// RMSS server from RammsStreaming, JSON for the telemetry/control messages.
+		PrivateDependencyModuleNames.AddRange(new string[] { "RammsCore", "RammsStreaming", "Json" });
 
 		// Pixel Streaming: RAMMS swaps the default streamer's video producer to
 		// the viewport MediaCapture path (see doc/PIXEL_STREAMING_PLAN.md).
